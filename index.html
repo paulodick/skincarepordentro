@@ -132,6 +132,10 @@ section{padding:96px 0}
 .lock div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(58,30,59,.45);color:#fff;text-align:center;padding:20px;font:800 13px/1.4 Nunito;letter-spacing:.1em}
 .lock div b{font:600 30px/1.1 "Playfair Display";letter-spacing:0}
 .lock div span{font-size:34px}
+.rail.mq{overflow:hidden;scroll-snap-type:none;padding:10px 0 26px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.rail.mq .track{display:flex;gap:18px;width:max-content;animation:mq var(--d,40s) linear infinite}
+.rail.mq .track.rev{animation-direction:reverse}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 9px))}}
 .nav{display:flex;justify-content:center;gap:12px}
 .nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
 </style>
@@ -142,9 +146,7 @@ section{padding:96px 0}
   <p class="lead">Uma amostra do que você vai receber. Na frente, o que o ativo faz e como usar. No verso, o mapa do rosto com onde aplicar, a direção dos movimentos e a massagem.</p>
  </div>
  <div class="rail" id="r1"></div>
- <div class="nav"><button aria-label="Anterior" data-r="r1" data-d="-1">‹</button><button aria-label="Próxima" data-r="r1" data-d="1">›</button></div>
  <div class="rail" id="r2"></div>
- <div class="nav"><button aria-label="Anterior" data-r="r2" data-d="-1">‹</button><button aria-label="Próxima" data-r="r2" data-d="1">›</button></div>
  <div class="c" style="margin-top:44px"><a class="btn" href="#acesso">QUERO O SKINCARE POR DENTRO</a></div>
 </section>
 
@@ -315,14 +317,11 @@ const LOCK=(img,big,txt)=>`<figure><div class="lock"><img src="img/${img}.jpg" a
 $('r1').innerHTML=[0,3,6,9].map(i=>`<figure><img src="img/sk${num(i)}f.jpg" alt="Frente da ficha ${NOMES[i]}"><figcaption>${GRUPO[i].toUpperCase()}<b>${NOMES[i]}</b></figcaption></figure>`).join('')+LOCK('sk005f','+ 6 ativos','RETINOL, NIACINAMIDA, ÁCIDOS, CENTELLA E PROTETOR');
 const B=[['b1','BÔNUS 1','Matriz de Combinações'],['b2a','BÔNUS 2','Rotina pele oleosa'],['b2b','BÔNUS 2','Rotina pele mista'],['b2c','BÔNUS 2','Rotina pele seca'],['b2d','BÔNUS 2','Rotina pele sensível'],['b2e','BÔNUS 2','Rotina pele com manchinhas'],['b2f','BÔNUS 2','Rotina pele madura'],['b2g','BÔNUS 2','Rotina rápida'],['b3','BÔNUS 3','Plano de 4 semanas'],['b5','BÔNUS 5','Ordem de aplicação'],['b6','BÔNUS 6','Descubra seu tipo de pele'],['b7a','BÔNUS 7','Massagem facial'],['b7b','BÔNUS 7','Massagem facial, parte 2'],['b8','BÔNUS 8','Como ler o rótulo']];
 $('r2').innerHTML=[2,7].map(i=>`<figure><img src="img/sk${num(i)}v.jpg" alt="Verso da ficha ${NOMES[i]}"><figcaption>COMO APLICAR<b>${NOMES[i]}</b></figcaption></figure>`).join('')+B.filter(b=>['b2e','b5','b7a'].includes(b[0])).map(b=>`<figure><img src="img/${b[0]}.jpg" alt="${b[2]}"><figcaption>${b[1]}<b>${b[2]}</b></figcaption></figure>`).join('')+LOCK('b1','+ 8 versos e todos os bônus','MATRIZ, TESTE DE PELE, PLANO DE 4 SEMANAS, RÓTULO E MAIS');
-document.querySelectorAll('.nav button').forEach(bt=>bt.onclick=()=>{const r=$(bt.dataset.r);r.scrollBy({left:bt.dataset.d*r.clientWidth*.8,behavior:'smooth'})});
-// carrossel automático
-['r1','r2'].forEach((id,k)=>{const r=$(id);let pause=0;
- const stop=()=>{pause=Date.now()+6000};
- ['pointerdown','wheel','touchstart','mouseenter'].forEach(e=>r.addEventListener(e,stop,{passive:true}));
- document.querySelectorAll(`.nav button[data-r="${id}"]`).forEach(bt=>bt.addEventListener('click',stop));
- setTimeout(()=>setInterval(()=>{if(Date.now()<pause||document.hidden)return;const f=r.querySelector('figure');const step=f?f.offsetWidth+18:r.clientWidth*.8;
-  if(r.scrollLeft+r.clientWidth>=r.scrollWidth-8)r.scrollTo({left:0,behavior:'smooth'});else r.scrollBy({left:step,behavior:'smooth'})},3000),k*1500)});
+['r1','r2'].forEach((id,k)=>{const r=$(id),items=[...r.children];const t=document.createElement('div');t.className='track'+(k?' rev':'');
+ items.forEach(f=>t.appendChild(f));items.forEach(f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c)});
+ t.style.setProperty('--d',(items.length*5)+'s');r.appendChild(t);r.classList.add('mq')});
+
+
 // para quem
 const Q=[['Quem está começando','Para quem quer entrar no skincare e não sabe por onde começar nem o que comprar primeiro.'],
 ['Quem compra por indicação','Para quem vê um sérum novo no TikTok e quer saber se ele serve para a sua pele antes de gastar.'],
