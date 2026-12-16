@@ -200,15 +200,6 @@ section{padding:96px 0}
 .note{font-size:14px;background:rgba(212,98,140,.14);border-radius:12px;padding:12px 14px;margin-top:14px}
 .safe{text-align:center;font-size:14px;margin-top:14px;opacity:.75}
 </style>
-<section style="background:var(--bg2)" id="misturar">
- <div class="w c">
-  <span class="tag">PODE USAR JUNTO?</span>
-  <h2>Escolha dois ativos e veja se combinam</h2>
-  <p class="lead">A dúvida que mais trava quem monta uma rotina. Teste aqui algumas combinações.</p>
-  <div class="mix"><div class="mixs"><select id="m1"></select><span class="plus">+</span><select id="m2"></select></div><div class="mixr" id="mr"></div>
-  <p class="mixnote">No material completo, a Matriz de Combinações cruza os 10 ativos, e o mapa do rosto mostra onde aplicar cada um.</p></div>
- </div>
-</section>
 <section class="dark" id="acesso">
  <div class="w c">
   <span class="tag">SEU ACESSO</span>
@@ -366,17 +357,6 @@ function show(){if(q<QZ.length){const [t,o]=QZ[q];box.innerHTML=`<div class="qba
  box.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div class="qr"><div><div class="qn">SEU RESULTADO</div><h3>Pele ${n}</h3><p>${d}</p><a class="btn" href="#acesso">VER MINHA ROTINA COMPLETA</a><br><button class="qagain">refazer o teste</button></div><div class="lk"><img src="img/${img}.jpg" alt="Prévia da rotina para pele ${n}"><div><span>🔒</span>SUA ROTINA DE MANHÃ E NOITE<br>ESTÁ NO MATERIAL</div></div></div>`;
  if(window.IMGFIX)IMGFIX(box);box.querySelector('.qagain').onclick=()=>{q=0;pts=[0,0,0,0];show()}}}
 show();}
-// pode usar junto
-{const L=['Vitamina C','Niacinamida','Retinol','Ácido Hialurônico'],LOCK=['Ácido Salicílico','Ácido Glicólico','Ceramidas','Centella Asiática','Protetor Solar','Alfa-arbutin'];
-const opt=d=>L.map((n,i)=>`<option value="${i}"${i==d?' selected':''}>${n}</option>`).join('')+'<optgroup label="No material completo">'+LOCK.map(n=>`<option value="L">🔒 ${n}</option>`).join('')+'</optgroup>';
-$('m1').innerHTML=opt(0);$('m2').innerHTML=opt(2);
-const MSG={'0-1':['mok','✓','Pode usar junto! Vitamina C e niacinamida combinam na mesma rotina da manhã.'],'0-2':['malt','⇄','Alterne: vitamina C de manhã e retinol à noite. Juntos na mesma hora, podem irritar.'],'0-3':['mok','✓','Pode usar junto! O ácido hialurônico hidrata e acompanha bem a vitamina C.'],'1-2':['mok','✓','Pode usar junto! A niacinamida ainda ajuda a deixar o retinol mais confortável.'],'1-3':['mok','✓','Pode usar junto! Dupla leve, boa para todos os tipos de pele.'],'2-3':['mok','✓','Pode usar junto! O ácido hialurônico ajuda a hidratar nas noites de retinol.']};
-function mix(){const a=$('m1').value,b=$('m2').value,r=$('mr');let c;
- if(a=='L'||b=='L')c=['mlk','🔒','Essa combinação está na Matriz de Combinações do material completo, junto com os outros ativos.'];
- else if(a==b)c=['mlk','?','Escolha dois ativos diferentes.'];
- else c=MSG[[a,b].sort().join('-')];
- r.className='mixr '+c[0];r.innerHTML=`<b>${c[1]}</b><span>${c[2]}</span>`}
-$('m1').onchange=mix;$('m2').onchange=mix;mix();}
 // faq
 const F=[['Preciso entender de skincare para usar?','Não. As fichas foram feitas para quem está começando: cada uma explica o ativo em poucas palavras e mostra no rosto onde e como aplicar.'],
 ['Quantas fichas estão incluídas?','São 10 ativos, cada um com uma ficha de frente (o que faz e como usar) e uma de verso (como aplicar), totalizando 20 fichas.'],
