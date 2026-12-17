@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skincare por Dentro — Atlas Visual dos Ativos</title>
-<meta name="description" content="Entenda o que cada ativo faz pela sua pele: 20 fichas visuais de 10 ativos de skincare, com mapa de aplicação no rosto, e 8 bônus com rotinas prontas.">
+<meta name="description" content="Entenda o que cada ativo faz pela sua pele: 20 fichas visuais de 10 ativos de skincare, com mapa de aplicação no rosto, e 11 bônus com rotinas prontas e mapa do rosto.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Skincare por Dentro — Atlas Visual dos Ativos">
-<meta property="og:description" content="20 fichas visuais de 10 ativos, com mapa de aplicação no rosto, e 8 bônus com rotinas prontas para o seu tipo de pele.">
+<meta property="og:description" content="20 fichas visuais de 10 ativos, com mapa de aplicação no rosto, e 11 bônus com rotinas prontas e mapa do rosto para o seu tipo de pele.">
 <meta property="og:image" content="https://paulodick.github.io/skincarepordentro/img/og.jpg">
 <meta property="og:url" content="https://paulodick.github.io/skincarepordentro/">
 <link rel="icon" href="img/icon.png">
@@ -117,7 +117,7 @@ section{padding:96px 0}
   <h2>Uma coleção para entender sua rotina, ativo por ativo</h2>
   <p class="lead">As fichas estão organizadas por função, para você descobrir o que cada ativo faz, como aplicar e com o que combinar, e voltar a elas sempre que comprar um produto novo.</p>
   <div class="grid4" id="grupos"></div>
-  <div class="strip">10 ATIVOS <i>✦</i> 20 FICHAS DE FRENTE E VERSO <i>✦</i> 7 ROTINAS PRONTAS <i>✦</i> 8 BÔNUS</div>
+  <div class="strip">10 ATIVOS <i>✦</i> 20 FICHAS DE FRENTE E VERSO <i>✦</i> 7 ROTINAS PRONTAS <i>✦</i> 11 BÔNUS</div>
  </div>
 </section>
 
@@ -217,7 +217,7 @@ section{padding:96px 0}
   <h2>Além das fichas, você recebe bônus para montar sua rotina</h2>
   <p class="lead">Materiais que transformam o que você aprendeu em uma rotina para seguir todos os dias.</p>
   <div class="bon" id="bon"></div>
-  <div style="margin-top:44px"><a class="btn" href="#acesso">QUERO AS FICHAS E OS 8 BÔNUS</a></div>
+  <div style="margin-top:44px"><a class="btn" href="#acesso">QUERO AS FICHAS E OS 11 BÔNUS</a></div>
  </div>
 </section>
 
@@ -250,13 +250,13 @@ section{padding:96px 0}
  <div class="w c">
   <span class="tag">SEU ACESSO</span>
   <h2>Escolha como quer montar sua rotina</h2>
-  <p class="lead">O acesso completo traz as fichas e os oito bônus para colocar em prática. Os dois têm garantia de 7 dias.</p>
+  <p class="lead">O acesso completo traz as fichas e os onze bônus para colocar em prática. Os dois têm garantia de 7 dias.</p>
   <div class="plans">
    <div class="plan top">
     <span class="rec">★ RECOMENDADO PARA COMEÇAR</span>
     <small>ACESSO COMPLETO</small>
     <h3>Skincare por Dentro — acesso completo</h3>
-    <p class="sub">20 fichas visuais + 8 bônus para montar sua rotina</p>
+    <p class="sub">20 fichas visuais + 11 bônus para montar sua rotina</p>
     <div class="price">R$ 29,90<span>pagamento único</span></div>
     <ul id="lc"></ul>
     <a class="btn" data-checkout href="https://pay.wiapy.com/uNY599THtgh">QUERO ACESSAR O SKINCARE POR DENTRO</a>
@@ -267,7 +267,7 @@ section{padding:96px 0}
     <h3>Skincare por Dentro — essencial</h3>
     <p class="sub">As 20 fichas visuais dos ativos</p>
     <div class="price">R$ 19,90<span>pagamento único</span></div>
-    <p class="note">Versão essencial: sem os oito bônus. Por R$ 10 a mais, o acesso completo inclui todos.</p>
+    <p class="note">Versão essencial: sem os onze bônus. Por R$ 10 a mais, o acesso completo inclui todos.</p>
     <ul id="le"></ul>
     <a class="ghost" data-checkout data-plan="essencial" href="https://pay.wiapy.com/DL81KPRj6R">QUERO O ACESSO ESSENCIAL</a>
     <p class="safe">🛡 Garantia de 7 dias</p>
@@ -319,7 +319,7 @@ footer small{display:block;margin-top:20px;opacity:.7;grid-column:1/-1}
  <div class="w">
   <span class="tag">ÚLTIMA CHAMADA</span>
   <h2>Comece a entender sua pele com um atlas visual ao seu lado</h2>
-  <p class="lead">São 20 fichas dos ativos e oito bônus para montar, revisar e seguir sua rotina sem pressa.</p>
+  <p class="lead">São 20 fichas dos ativos e onze bônus para montar, revisar e seguir sua rotina sem pressa.</p>
   <a class="btn" data-checkout href="https://pay.wiapy.com/uNY599THtgh">QUERO O SKINCARE POR DENTRO POR R$ 29,90</a>
   <p class="safe">Acesso vitalício · Garantia de 7 dias · Acesso após a confirmação do pagamento</p>
  </div>
@@ -359,7 +359,7 @@ $('grupos').innerHTML=G.map(g=>`<div class="box"><small>${g[0]}</small><h3>${g[1
 const LOCK=(img,big,txt)=>`<figure><div class="lock"><img src="img/${img}.jpg" alt=""><div><span>🔒</span><b>${big}</b>${txt}</div></div><figcaption>SÓ NO MATERIAL<b>E muito mais</b></figcaption></figure>`;
 $('r1').innerHTML=[0,3,6,9].map(i=>`<figure><img src="img/sk${num(i)}f.jpg" alt="Frente da ficha ${NOMES[i]}"><figcaption>${GRUPO[i].toUpperCase()}<b>${NOMES[i]}</b></figcaption></figure>`).join('')+LOCK('sk005f','+ 6 ativos','RETINOL, NIACINAMIDA, ÁCIDOS, CENTELLA E PROTETOR');
 const B=[['b1','BÔNUS 1','Matriz de Combinações'],['b2a','BÔNUS 2','Rotina pele oleosa'],['b2b','BÔNUS 2','Rotina pele mista'],['b2c','BÔNUS 2','Rotina pele seca'],['b2d','BÔNUS 2','Rotina pele sensível'],['b2e','BÔNUS 2','Rotina pele com manchinhas'],['b2f','BÔNUS 2','Rotina pele madura'],['b2g','BÔNUS 2','Rotina rápida'],['b3','BÔNUS 3','Plano de 4 semanas'],['b5','BÔNUS 5','Ordem de aplicação'],['b6','BÔNUS 6','Descubra seu tipo de pele'],['b7a','BÔNUS 7','Massagem facial'],['b7b','BÔNUS 7','Massagem facial, parte 2'],['b8','BÔNUS 8','Como ler o rótulo']];
-$('r2').innerHTML=[2,7].map(i=>`<figure><img src="img/sk${num(i)}v.jpg" alt="Verso da ficha ${NOMES[i]}"><figcaption>COMO APLICAR<b>${NOMES[i]}</b></figcaption></figure>`).join('')+B.filter(b=>['b2e','b5','b7a'].includes(b[0])).map(b=>`<figure><img src="img/${b[0]}.jpg" alt="${b[2]}"><figcaption>${b[1]}<b>${b[2]}</b></figcaption></figure>`).join('')+LOCK('b1','+ 8 versos e todos os bônus','MATRIZ, TESTE DE PELE, PLANO DE 4 SEMANAS, RÓTULO E MAIS');
+$('r2').innerHTML=[2,7].map(i=>`<figure><img src="img/sk${num(i)}v.jpg" alt="Verso da ficha ${NOMES[i]}"><figcaption>COMO APLICAR<b>${NOMES[i]}</b></figcaption></figure>`).join('')+[['b9','BÔNUS 9 · NOVO','Mapa do Rosto'],...B.filter(b=>['b2e','b5','b7a'].includes(b[0]))].map(b=>`<figure><img src="img/${b[0]}.jpg" alt="${b[2]}"><figcaption>${b[1]}<b>${b[2]}</b></figcaption></figure>`).join('')+LOCK('b1','+ 8 versos e todos os bônus','MATRIZ, TESTE DE PELE, PLANO DE 4 SEMANAS, RÓTULO E MAIS');
 ['r1','r2'].forEach((id,k)=>{const r=$(id),items=[...r.children];const t=document.createElement('div');t.className='track'+(k?' rev':'');
  items.forEach(f=>t.appendChild(f));items.forEach(f=>{const c=f.cloneNode(true);c.setAttribute('aria-hidden','true');t.appendChild(c)});
  t.style.setProperty('--d',(items.length*5)+'s');r.appendChild(t);r.classList.add('mq')});
@@ -375,12 +375,12 @@ $('quem').innerHTML=Q.map(q=>`<div class="box"><h3>${q[0]}</h3><p>${q[1]}</p></d
 const BN=[['b1','BÔNUS 1','Matriz de Combinações','Os 10 ativos cruzados: o que pode usar junto e o que deve alternar entre manhã e noite.','NUNCA MAIS ERRE NA MISTURA.'],
 ['b2a','BÔNUS 2','7 rotinas prontas','Manhã e noite para pele oleosa, mista, seca, sensível, com manchinhas, madura e uma rotina rápida de 3 passos.','DESCUBRA A SUA ROTINA.'],
 ['b3','BÔNUS 3','Plano de 4 semanas','Como introduzir os ativos aos poucos, sem irritar a pele, com as regras de ouro para começar.','COMECE DO JEITO CERTO.'],
-['sk001f','BÔNUS 4','Legendas prontas para Instagram','Um texto pronto para cada ficha, com espaço para o seu @. Ideal para quem trabalha com beleza.','POSTE EM MINUTOS.'],['b5','BÔNUS 5','Ordem de aplicação','Em que ordem passar cada produto, de manhã e à noite: do mais leve para o mais denso.','ACABOU A DÚVIDA NO ESPELHO.'],['b6','BÔNUS 6','Descubra seu tipo de pele','Um teste de 4 perguntas, em 1 minuto, que leva direto para a rotina certa.','COMECE PELO TESTE.'],['b7a','BÔNUS 7','Massagem facial de 5 minutos','Seis passos ilustrados no rosto: testa, olhos, bochechas, mandíbula e pescoço.','UM RITUAL PARA O SEU DIA.'],['b8','BÔNUS 8','Como ler o rótulo','Aprenda a achar o ativo na lista de ingredientes e a escolher melhor na hora da compra.','COMPRE COM MAIS SEGURANÇA.']];
+['sk001f','BÔNUS 4','Legendas prontas para Instagram','Um texto pronto para cada ficha, com espaço para o seu @. Ideal para quem trabalha com beleza.','POSTE EM MINUTOS.'],['b5','BÔNUS 5','Ordem de aplicação','Em que ordem passar cada produto, de manhã e à noite: do mais leve para o mais denso.','ACABOU A DÚVIDA NO ESPELHO.'],['b6','BÔNUS 6','Descubra seu tipo de pele','Um teste de 4 perguntas, em 1 minuto, que leva direto para a rotina certa.','COMECE PELO TESTE.'],['b7a','BÔNUS 7','Massagem facial de 5 minutos','Seis passos ilustrados no rosto: testa, olhos, bochechas, mandíbula e pescoço.','UM RITUAL PARA O SEU DIA.'],['b8','BÔNUS 8','Como ler o rótulo','Aprenda a achar o ativo na lista de ingredientes e a escolher melhor na hora da compra.','COMPRE COM MAIS SEGURANÇA.'],['b9','BÔNUS 9 · NOVO','Mapa do Rosto','Onde passar cada ativo, as zonas do rosto, a técnica dos 5 pontos e as áreas que todo mundo esquece, tudo desenhado no rosto.','VEJA ONDE APLICAR.'],['b10','BÔNUS 10 · NOVO','Quanto usar de cada um','Gotas, grão de ervilha, grão de arroz e a regra dos 2 dedos: a quantidade certa de cada produto, em desenho.','NEM POUCO, NEM DEMAIS.'],['b11','BÔNUS 11 · NOVO','Certo × Errado','Os 5 erros mais comuns da rotina, lado a lado com o jeito certo de fazer.','PARE DE ERRAR SEM SABER.']];
 $('bon').innerHTML=BN.map(b=>`<article><img src="img/${b[0]}.jpg" alt="${b[2]}"><div><small>${b[1]}</small><h3>${b[2]}</h3><p>${b[3]}</p><strong>${b[4]}</strong></div></article>`).join('');
 // planos
 const base=['10 fichas de frente: o que cada ativo faz e como usar','10 fichas de verso: mapa de aplicação no rosto e massagem','Material completo em português','Acesso vitalício, liberado após a confirmação do pagamento','Consulta pelo celular, tablet ou computador'];
-const bon=['Bônus 1: Matriz de Combinações','Bônus 2: 7 rotinas prontas','Bônus 3: Plano de 4 semanas','Bônus 4: Legendas prontas para Instagram','Bônus 5: Ordem de aplicação','Bônus 6: Descubra seu tipo de pele','Bônus 7: Massagem facial de 5 minutos','Bônus 8: Como ler o rótulo'];
-$('lc').innerHTML=[...base.slice(0,2),'8 bônus: matriz de combinações, 7 rotinas prontas, plano de 4 semanas, legendas, ordem de aplicação, teste do tipo de pele, massagem facial e leitura de rótulo',...base.slice(2)].map(t=>`<li>${t}</li>`).join('');
+const bon=['Bônus 1: Matriz de Combinações','Bônus 2: 7 rotinas prontas','Bônus 3: Plano de 4 semanas','Bônus 4: Legendas prontas para Instagram','Bônus 5: Ordem de aplicação','Bônus 6: Descubra seu tipo de pele','Bônus 7: Massagem facial de 5 minutos','Bônus 8: Como ler o rótulo','Bônus 9: Mapa do Rosto','Bônus 10: Quanto usar de cada produto','Bônus 11: Certo × Errado'];
+$('lc').innerHTML=[...base.slice(0,2),'11 bônus: matriz de combinações, 7 rotinas prontas, plano de 4 semanas, legendas, ordem de aplicação, teste do tipo de pele, massagem facial, leitura de rótulo, mapa do rosto, quanto usar e certo × errado',...base.slice(2)].map(t=>`<li>${t}</li>`).join('');
 $('le').innerHTML=base.map(t=>`<li>${t}</li>`).join('')+bon.map(t=>`<li class="x">${t}</li>`).join('');
 
 // teste do tipo de pele
@@ -403,7 +403,7 @@ show();}
 // faq
 const F=[['Preciso entender de skincare para usar?','Não. As fichas foram feitas para quem está começando: cada uma explica o ativo em poucas palavras e mostra no rosto onde e como aplicar.'],
 ['Quantas fichas estão incluídas?','São 10 ativos, cada um com uma ficha de frente (o que faz e como usar) e uma de verso (como aplicar), totalizando 20 fichas.'],
-['O que são os oito bônus?','A Matriz de Combinações, sete rotinas prontas, o Plano de 4 semanas, legendas para Instagram, a ordem de aplicação, o teste do tipo de pele, a massagem facial de 5 minutos e o guia para ler rótulos.'],
+['O que são os onze bônus?','A Matriz de Combinações, sete rotinas prontas, o Plano de 4 semanas, legendas para Instagram, a ordem de aplicação, o teste do tipo de pele, a massagem facial de 5 minutos, o guia para ler rótulos, o Mapa do Rosto (onde passar cada ativo), o guia de quanto usar de cada produto e o Certo × Errado.'],
 ['As embalagens das fichas são de uma marca?','Não. As embalagens são ilustrativas e servem para identificar cada ativo. O material ensina sobre os ativos, não vende cosméticos.'],
 ['O material substitui o dermatologista?','Não. É um conteúdo educativo sobre ativos cosméticos. Para tratar uma condição de pele, ou se você estiver grávida ou amamentando, procure orientação profissional.'],
 ['Como recebo o acesso?','As instruções de acesso são enviadas para o seu e-mail após a confirmação do pagamento.'],
